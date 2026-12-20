@@ -7,7 +7,7 @@ using Haretna.Models;
 
 namespace Haretna.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin,Coordinator")]
     public class NeighborhoodsController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -40,7 +40,6 @@ namespace Haretna.Controllers
             return View(neighborhood);
         }
 
-        [Authorize(Roles = "Admin,Coordinator")]
         public IActionResult Create()
         {
             return View();
@@ -48,7 +47,6 @@ namespace Haretna.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Create([Bind("NeighborhoodId,Name,City")] Neighborhood neighborhood)
         {
             if (ModelState.IsValid)
@@ -60,7 +58,6 @@ namespace Haretna.Controllers
             return View(neighborhood);
         }
 
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -78,7 +75,6 @@ namespace Haretna.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Edit(int id, [Bind("NeighborhoodId,Name,City")] Neighborhood neighborhood)
         {
             if (id != neighborhood.NeighborhoodId)
@@ -109,7 +105,6 @@ namespace Haretna.Controllers
             return View(neighborhood);
         }
 
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -129,7 +124,6 @@ namespace Haretna.Controllers
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var neighborhood = await _context.Neighborhoods

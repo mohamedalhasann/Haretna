@@ -7,7 +7,7 @@ using Haretna.Models;
 
 namespace Haretna.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin,Coordinator")]
     public class VolunteersController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -42,7 +42,6 @@ namespace Haretna.Controllers
             return View(volunteer);
         }
 
-        [Authorize(Roles = "Admin,Coordinator")]
         public IActionResult Create()
         {
             ViewData["NeighborhoodId"] = new SelectList(_context.Neighborhoods, "NeighborhoodId", "Name");
@@ -51,7 +50,6 @@ namespace Haretna.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Create([Bind("VolunteerId,FullName,Email,PhoneNumber,NeighborhoodId")] Volunteer volunteer)
         {
             if (_context.Volunteers.Any(v => v.Email == volunteer.Email && v.VolunteerId != volunteer.VolunteerId))
@@ -68,7 +66,6 @@ namespace Haretna.Controllers
             return View(volunteer);
         }
 
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -87,7 +84,6 @@ namespace Haretna.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Edit(int id, [Bind("VolunteerId,FullName,Email,PhoneNumber,NeighborhoodId")] Volunteer volunteer)
         {
             if (id != volunteer.VolunteerId)
@@ -123,7 +119,6 @@ namespace Haretna.Controllers
             return View(volunteer);
         }
 
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -144,7 +139,6 @@ namespace Haretna.Controllers
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var volunteer = await _context.Volunteers.FindAsync(id);

@@ -7,7 +7,7 @@ using Haretna.Models;
 
 namespace Haretna.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin,Coordinator")]
     public class CategoriesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -40,7 +40,6 @@ namespace Haretna.Controllers
             return View(category);
         }
 
-        [Authorize(Roles = "Admin,Coordinator")]
         public IActionResult Create()
         {
             return View();
@@ -48,7 +47,6 @@ namespace Haretna.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Create([Bind("CategoryId,Name,Description")] Category category)
         {
             if (_context.Categories.Any(c => c.Name == category.Name && c.CategoryId != category.CategoryId))
@@ -64,7 +62,6 @@ namespace Haretna.Controllers
             return View(category);
         }
 
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -82,7 +79,6 @@ namespace Haretna.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Edit(int id, [Bind("CategoryId,Name,Description")] Category category)
         {
             if (id != category.CategoryId)
@@ -117,7 +113,6 @@ namespace Haretna.Controllers
             return View(category);
         }
 
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -137,7 +132,6 @@ namespace Haretna.Controllers
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var category = await _context.Categories.FindAsync(id);
