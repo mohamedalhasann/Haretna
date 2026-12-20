@@ -1,14 +1,7 @@
-@model Haretna.Models.HomeViewModel
+@model HomeViewModel
 @{
     var name = Model.Translate("Haretna", "حارتنا");
     var otherLanguage = Model.Translate("ar", "en");
-    var stats = new[]
-    {
-        (Model.Translate("Open reports", "بلاغات مفتوحة"), Model.Neighborhoods.Sum(item => item.Open)),
-        (Model.Translate("In progress", "قيد العمل"), Model.Neighborhoods.Sum(item => item.InProgress)),
-        (Model.Translate("Resolved", "تم حلها"), Model.Neighborhoods.Sum(item => item.Resolved)),
-        (Model.Translate("Volunteer activities", "أنشطة تطوعية"), Model.Neighborhoods.Sum(item => item.Events))
-    };
 }
 <!DOCTYPE html>
 <html lang="@Model.Language" dir="@Model.Direction">
@@ -16,17 +9,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@name</title>
-    <link rel="stylesheet" href="@Url.Content("~/css/home.css")" />
+    <link rel="stylesheet" href="~/css/home.css" />
 </head>
 <body>
     <header class="topbar wrap">
-        <a class="brand" href="@Url.Action("Index", "Home", new { lang = Model.Language })">
+        <a class="brand" asp-controller="Home" asp-action="Index" asp-route-lang="@Model.Language">
             <span class="brand-mark" aria-hidden="true">ح</span> @name
         </a>
         <nav aria-label="@Model.Translate("Home navigation", "التنقل في الصفحة الرئيسية")">
             <a href="#how-it-works">@Model.Translate("How it works", "كيف تعمل حارتنا")</a>
             <a class="language" lang="@otherLanguage" hreflang="@otherLanguage"
-               href="@Url.Action("Index", "Home", new { lang = otherLanguage })">@Model.Translate("العربية", "English")</a>
+               asp-controller="Home" asp-action="Index" asp-route-lang="@otherLanguage">
+                @Model.Translate("العربية", "English")
+            </a>
         </nav>
     </header>
 
@@ -74,22 +69,40 @@
             <h2 id="overview-title">@Model.Translate("Reports and activities", "البلاغات والأنشطة")</h2>
             <p>@Model.Translate("Sample counts from the neighborhoods shown on the map.", "أعداد تجريبية من الأحياء الظاهرة على الخريطة.")</p>
             <dl class="stats">
-                @foreach (var (label, value) in stats)
-                {
-                    <div><dt>@label</dt><dd>@value</dd></div>
-                }
+                <div>
+                    <dt>@Model.Translate("Open reports", "بلاغات مفتوحة")</dt>
+                    <dd>@Model.Neighborhoods.Sum(item => item.Open)</dd>
+                </div>
+                <div>
+                    <dt>@Model.Translate("In progress", "قيد العمل")</dt>
+                    <dd>@Model.Neighborhoods.Sum(item => item.InProgress)</dd>
+                </div>
+                <div>
+                    <dt>@Model.Translate("Resolved", "تم حلها")</dt>
+                    <dd>@Model.Neighborhoods.Sum(item => item.Resolved)</dd>
+                </div>
+                <div>
+                    <dt>@Model.Translate("Volunteer activities", "أنشطة تطوعية")</dt>
+                    <dd>@Model.Neighborhoods.Sum(item => item.Events)</dd>
+                </div>
             </dl>
             <ul class="neighborhoods">
                 @foreach (var neighborhood in Model.Neighborhoods)
                 {
                     <li id="@neighborhood.Slug" tabindex="-1" class="@neighborhood.Tone">
                         <strong>@Model.Translate(neighborhood.Name, neighborhood.ArabicName)</strong>
-                        <span>@(neighborhood.Tone switch
-                            {
-                                "open" => Model.Translate("Open report", "بلاغ مفتوح"),
-                                "progress" => Model.Translate("Report in progress", "بلاغ قيد العمل"),
-                                _ => Model.Translate("Resolved report", "بلاغ تم حله")
-                            })</span>
+                        @if (neighborhood.Tone == "open")
+                        {
+                            <span>@Model.Translate("Open report", "بلاغ مفتوح")</span>
+                        }
+                        else if (neighborhood.Tone == "progress")
+                        {
+                            <span>@Model.Translate("Report in progress", "بلاغ قيد العمل")</span>
+                        }
+                        else
+                        {
+                            <span>@Model.Translate("Resolved report", "بلاغ تم حله")</span>
+                        }
                     </li>
                 }
             </ul>
