@@ -23,3 +23,6 @@ install_manifest.txt
 *.qmltypes
 *.jucer
 */haretna_data.json
+/aspnet/**/bin/
+/aspnet/**/obj/
+/aspnet/**/.vs/
