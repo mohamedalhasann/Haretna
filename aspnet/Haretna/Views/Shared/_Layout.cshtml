@@ -1,3 +1,7 @@
+@{
+    var isAdmin = User.IsInRole("Admin");
+    var canManage = isAdmin || User.IsInRole("Coordinator");
+}
 <!DOCTYPE html>
 <html lang="@(ViewData["Language"] ?? "en")" dir="@(ViewData["Direction"] ?? "ltr")">
 <head>
@@ -9,7 +13,7 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-xl navbar-dark site-nav" aria-label="Main navigation">
+        <nav class="navbar navbar-expand-md navbar-dark site-nav" aria-label="Main navigation">
             <div class="container py-1">
                 <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
                     <span class="brand-mark" aria-hidden="true">ح</span> Haretna
@@ -24,18 +28,28 @@
                         {
                             <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="IssueReports" asp-action="Index">Reports</a></li>
                             <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="VolunteerActivities" asp-action="Index">Activities</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+                            @if (!canManage)
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+                            }
                         }
-                        @if (User.IsInRole("Admin") || User.IsInRole("Coordinator"))
+                        @if (canManage)
                         {
-                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Volunteers" asp-action="Index">Volunteers</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="VolunteerParticipations" asp-action="Index">Participations</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Neighborhoods" asp-action="Index">Neighborhoods</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Categories" asp-action="Index">Categories</a></li>
-                        }
-                        @if (User.IsInRole("Admin"))
-                        {
-                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="UserRoles" asp-action="Index">Manage Roles</a></li>
+                            <li class="nav-item dropdown">
+                                <button class="nav-link dropdown-toggle btn btn-link text-start" id="manageMenu" type="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">Manage</button>
+                                <ul class="dropdown-menu" aria-labelledby="manageMenu">
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="Volunteers" asp-action="Index">Volunteers</a></li>
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="VolunteerParticipations" asp-action="Index">Participations</a></li>
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="Neighborhoods" asp-action="Index">Neighborhoods</a></li>
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="Categories" asp-action="Index">Categories</a></li>
+                                    @if (isAdmin)
+                                    {
+                                        <li><hr class="dropdown-divider" /></li>
+                                        <li><a class="dropdown-item" asp-area="" asp-controller="UserRoles" asp-action="Index">Manage Roles</a></li>
+                                    }
+                                </ul>
+                            </li>
                         }
                     </ul>
                     <partial name="_LoginPartial" />

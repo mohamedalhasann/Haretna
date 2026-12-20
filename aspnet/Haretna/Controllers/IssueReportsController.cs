@@ -7,7 +7,7 @@ using Haretna.Models;
 
 namespace Haretna.Controllers
 {
-    [Authorize]
+    [Authorize]  
     public class IssueReportsController : Controller
     {
         private readonly ApplicationDbContext _context;
