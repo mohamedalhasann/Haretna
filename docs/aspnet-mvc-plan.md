@@ -20,4 +20,4 @@ The existing Identity pages handle login and registration. New users start as `R
 
 ## After Home
 
-Do Issues, then Events, then Impact. Work out who can join events before adding the join button.
+The Phase 2 pages use the models and SQL Server migrations from `Haretna.zip`. Set `ConnectionStrings:DefaultConnection`, `Admin:Email`, and `Admin:Password` in User Secrets for `aspnet/Haretna/Haretna.csproj`. Apply the migrations with `dotnet ef database update --project aspnet/Haretna` before starting the app with that connection.
