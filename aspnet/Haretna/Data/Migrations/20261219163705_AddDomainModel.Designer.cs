@@ -15,7 +15,6 @@ namespace Haretna.Data.Migrations
     [Migration("20261219163705_AddDomainModel")]
     partial class AddDomainModel
     {
-        /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618

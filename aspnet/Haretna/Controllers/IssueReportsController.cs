@@ -7,7 +7,7 @@ using Haretna.Models;
 
 namespace Haretna.Controllers
 {
-    [Authorize]   // every page needs a signed-in user
+    [Authorize]
     public class IssueReportsController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -17,7 +17,6 @@ namespace Haretna.Controllers
             _context = context;
         }
 
-        // GET: IssueReports  (optional filters by category, neighborhood and status)
         public async Task<IActionResult> Index(int? categoryId, int? neighborhoodId, ReportStatus? status)
         {
             var items = _context.IssueReports
@@ -32,7 +31,6 @@ namespace Haretna.Controllers
             if (status != null)
                 items = items.Where(r => r.Status == status);
 
-            // Lists for the filter drop-downs, keeping the current choice selected
             ViewData["CategoryFilter"] = new SelectList(_context.Categories, "CategoryId", "Name", categoryId);
             ViewData["NeighborhoodFilter"] = new SelectList(_context.Neighborhoods, "NeighborhoodId", "Name", neighborhoodId);
             ViewData["StatusFilter"] = new SelectList(Enum.GetValues<ReportStatus>(), status);
@@ -40,7 +38,6 @@ namespace Haretna.Controllers
             return View(await items.ToListAsync());
         }
 
-        // GET: IssueReports/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -60,7 +57,6 @@ namespace Haretna.Controllers
             return View(issueReport);
         }
 
-        // GET: IssueReports/Create
         [Authorize(Roles = "Admin,Coordinator")]
         public IActionResult Create()
         {
@@ -69,7 +65,6 @@ namespace Haretna.Controllers
             return View();
         }
 
-        // POST: IssueReports/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]
@@ -86,7 +81,6 @@ namespace Haretna.Controllers
             return View(issueReport);
         }
 
-        // GET: IssueReports/Edit/5
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -105,7 +99,6 @@ namespace Haretna.Controllers
             return View(issueReport);
         }
 
-        // POST: IssueReports/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]
@@ -141,7 +134,6 @@ namespace Haretna.Controllers
             return View(issueReport);
         }
 
-        // GET: IssueReports/Delete/5
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Delete(int? id)
         {
@@ -162,7 +154,6 @@ namespace Haretna.Controllers
             return View(issueReport);
         }
 
-        // POST: IssueReports/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]

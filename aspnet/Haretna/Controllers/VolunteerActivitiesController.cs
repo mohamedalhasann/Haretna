@@ -7,7 +7,7 @@ using Haretna.Models;
 
 namespace Haretna.Controllers
 {
-    [Authorize]   // every page needs a signed-in user
+    [Authorize]
     public class VolunteerActivitiesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -17,7 +17,6 @@ namespace Haretna.Controllers
             _context = context;
         }
 
-        // GET: VolunteerActivities
         public async Task<IActionResult> Index()
         {
             var items = _context.VolunteerActivities
@@ -25,7 +24,6 @@ namespace Haretna.Controllers
             return View(await items.ToListAsync());
         }
 
-        // GET: VolunteerActivities/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -44,7 +42,6 @@ namespace Haretna.Controllers
             return View(volunteerActivity);
         }
 
-        // GET: VolunteerActivities/Create
         [Authorize(Roles = "Admin,Coordinator")]
         public IActionResult Create()
         {
@@ -52,13 +49,11 @@ namespace Haretna.Controllers
             return View();
         }
 
-        // POST: VolunteerActivities/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Create([Bind("VolunteerActivityId,Title,Description,ActivityDate,MaxVolunteers,IssueReportId")] VolunteerActivity volunteerActivity)
         {
-            // One-to-one: an issue report can have only one volunteer activity
             if (_context.VolunteerActivities.Any(a => a.IssueReportId == volunteerActivity.IssueReportId && a.VolunteerActivityId != volunteerActivity.VolunteerActivityId))
             {
                 ModelState.AddModelError("IssueReportId", "This issue report already has a volunteer activity.");
@@ -73,7 +68,6 @@ namespace Haretna.Controllers
             return View(volunteerActivity);
         }
 
-        // GET: VolunteerActivities/Edit/5
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -91,7 +85,6 @@ namespace Haretna.Controllers
             return View(volunteerActivity);
         }
 
-        // POST: VolunteerActivities/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]
@@ -102,7 +95,6 @@ namespace Haretna.Controllers
                 return NotFound();
             }
 
-            // One-to-one: an issue report can have only one volunteer activity
             if (_context.VolunteerActivities.Any(a => a.IssueReportId == volunteerActivity.IssueReportId && a.VolunteerActivityId != volunteerActivity.VolunteerActivityId))
             {
                 ModelState.AddModelError("IssueReportId", "This issue report already has a volunteer activity.");
@@ -131,7 +123,6 @@ namespace Haretna.Controllers
             return View(volunteerActivity);
         }
 
-        // GET: VolunteerActivities/Delete/5
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Delete(int? id)
         {
@@ -151,7 +142,6 @@ namespace Haretna.Controllers
             return View(volunteerActivity);
         }
 
-        // POST: VolunteerActivities/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]

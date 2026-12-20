@@ -7,7 +7,7 @@ using Haretna.Models;
 
 namespace Haretna.Controllers
 {
-    [Authorize]   // every page needs a signed-in user
+    [Authorize]
     public class VolunteersController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -17,7 +17,6 @@ namespace Haretna.Controllers
             _context = context;
         }
 
-        // GET: Volunteers
         public async Task<IActionResult> Index()
         {
             var items = _context.Volunteers
@@ -25,7 +24,6 @@ namespace Haretna.Controllers
             return View(await items.ToListAsync());
         }
 
-        // GET: Volunteers/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -44,7 +42,6 @@ namespace Haretna.Controllers
             return View(volunteer);
         }
 
-        // GET: Volunteers/Create
         [Authorize(Roles = "Admin,Coordinator")]
         public IActionResult Create()
         {
@@ -52,13 +49,11 @@ namespace Haretna.Controllers
             return View();
         }
 
-        // POST: Volunteers/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Create([Bind("VolunteerId,FullName,Email,PhoneNumber,NeighborhoodId")] Volunteer volunteer)
         {
-            // Emails must be unique (matches the unique index)
             if (_context.Volunteers.Any(v => v.Email == volunteer.Email && v.VolunteerId != volunteer.VolunteerId))
             {
                 ModelState.AddModelError("Email", "A volunteer with this email already exists.");
@@ -73,7 +68,6 @@ namespace Haretna.Controllers
             return View(volunteer);
         }
 
-        // GET: Volunteers/Edit/5
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -91,7 +85,6 @@ namespace Haretna.Controllers
             return View(volunteer);
         }
 
-        // POST: Volunteers/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]
@@ -102,7 +95,6 @@ namespace Haretna.Controllers
                 return NotFound();
             }
 
-            // Emails must be unique (matches the unique index)
             if (_context.Volunteers.Any(v => v.Email == volunteer.Email && v.VolunteerId != volunteer.VolunteerId))
             {
                 ModelState.AddModelError("Email", "A volunteer with this email already exists.");
@@ -131,7 +123,6 @@ namespace Haretna.Controllers
             return View(volunteer);
         }
 
-        // GET: Volunteers/Delete/5
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Delete(int? id)
         {
@@ -151,7 +142,6 @@ namespace Haretna.Controllers
             return View(volunteer);
         }
 
-        // POST: Volunteers/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]

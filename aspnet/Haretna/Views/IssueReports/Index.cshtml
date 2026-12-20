@@ -2,18 +2,15 @@
 
 @{
     ViewData["Title"] = "Issue Reports";
-    // true only for Admin or Coordinator
     var canWrite = User.IsInRole("Admin") || User.IsInRole("Coordinator");
 }
 
 <h1>@ViewData["Title"]</h1>
 
-@* Create link only for Admin or Coordinator *@
 @if (canWrite)
 {
     <p><a asp-action="Create">Create New</a></p>
 }
-@* Filter reports by category, neighborhood or status (sent as a GET query string) *@
 <form asp-action="Index" method="get" class="row g-2 mb-3">
     <div class="col-md-3">
         <select name="categoryId" class="form-control" asp-items="ViewBag.CategoryFilter">
@@ -83,7 +80,6 @@
             </td>
             <td>
                 <a asp-action="Details" asp-route-id="@item.IssueReportId">Details</a>
-                @* Edit and Delete only for Admin or Coordinator *@
                 @if (canWrite)
                 {
                     <span> | </span>

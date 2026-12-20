@@ -29,17 +29,14 @@ namespace Haretna.Models
         [Column(TypeName = "date")]
         public DateTime ReportedDate { get; set; } = DateTime.Today;
 
-        // Many reports belong to one neighborhood
         [Display(Name = "Neighborhood")]
         public int NeighborhoodId { get; set; }
         public Neighborhood? Neighborhood { get; set; }
 
-        // Many reports belong to one category
         [Display(Name = "Category")]
         public int CategoryId { get; set; }
         public Category? Category { get; set; }
 
-        // One-to-one: a report may have at most one volunteer activity
         public VolunteerActivity? VolunteerActivity { get; set; }
     }
 }

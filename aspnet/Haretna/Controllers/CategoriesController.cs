@@ -7,7 +7,7 @@ using Haretna.Models;
 
 namespace Haretna.Controllers
 {
-    [Authorize]   // every page needs a signed-in user
+    [Authorize]
     public class CategoriesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -17,14 +17,12 @@ namespace Haretna.Controllers
             _context = context;
         }
 
-        // GET: Categories
         public async Task<IActionResult> Index()
         {
             var items = _context.Categories;
             return View(await items.ToListAsync());
         }
 
-        // GET: Categories/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -42,20 +40,17 @@ namespace Haretna.Controllers
             return View(category);
         }
 
-        // GET: Categories/Create
         [Authorize(Roles = "Admin,Coordinator")]
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: Categories/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Create([Bind("CategoryId,Name,Description")] Category category)
         {
-            // Category names must be unique (matches the unique index)
             if (_context.Categories.Any(c => c.Name == category.Name && c.CategoryId != category.CategoryId))
             {
                 ModelState.AddModelError("Name", "A category with this name already exists.");
@@ -69,7 +64,6 @@ namespace Haretna.Controllers
             return View(category);
         }
 
-        // GET: Categories/Edit/5
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -86,7 +80,6 @@ namespace Haretna.Controllers
             return View(category);
         }
 
-        // POST: Categories/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]
@@ -97,7 +90,6 @@ namespace Haretna.Controllers
                 return NotFound();
             }
 
-            // Category names must be unique (matches the unique index)
             if (_context.Categories.Any(c => c.Name == category.Name && c.CategoryId != category.CategoryId))
             {
                 ModelState.AddModelError("Name", "A category with this name already exists.");
@@ -125,7 +117,6 @@ namespace Haretna.Controllers
             return View(category);
         }
 
-        // GET: Categories/Delete/5
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Delete(int? id)
         {
@@ -144,7 +135,6 @@ namespace Haretna.Controllers
             return View(category);
         }
 
-        // POST: Categories/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]

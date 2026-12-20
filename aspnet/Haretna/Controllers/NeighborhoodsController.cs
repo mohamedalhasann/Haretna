@@ -7,7 +7,7 @@ using Haretna.Models;
 
 namespace Haretna.Controllers
 {
-    [Authorize]   // every page needs a signed-in user
+    [Authorize]
     public class NeighborhoodsController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -17,14 +17,12 @@ namespace Haretna.Controllers
             _context = context;
         }
 
-        // GET: Neighborhoods
         public async Task<IActionResult> Index()
         {
             var items = _context.Neighborhoods;
             return View(await items.ToListAsync());
         }
 
-        // GET: Neighborhoods/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -42,14 +40,12 @@ namespace Haretna.Controllers
             return View(neighborhood);
         }
 
-        // GET: Neighborhoods/Create
         [Authorize(Roles = "Admin,Coordinator")]
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: Neighborhoods/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]
@@ -64,7 +60,6 @@ namespace Haretna.Controllers
             return View(neighborhood);
         }
 
-        // GET: Neighborhoods/Edit/5
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -81,7 +76,6 @@ namespace Haretna.Controllers
             return View(neighborhood);
         }
 
-        // POST: Neighborhoods/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]
@@ -115,7 +109,6 @@ namespace Haretna.Controllers
             return View(neighborhood);
         }
 
-        // GET: Neighborhoods/Delete/5
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Delete(int? id)
         {
@@ -134,13 +127,11 @@ namespace Haretna.Controllers
             return View(neighborhood);
         }
 
-        // POST: Neighborhoods/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            // Loading the volunteers lets EF Core set their optional NeighborhoodId to null
             var neighborhood = await _context.Neighborhoods
                 .Include(x => x.Volunteers)
                 .FirstOrDefaultAsync(x => x.NeighborhoodId == id);

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Haretna.Models
 {
-    [Index(nameof(Email), IsUnique = true)]   // one volunteer record per email
+    [Index(nameof(Email), IsUnique = true)]
     public class Volunteer
     {
         public int VolunteerId { get; set; }
@@ -24,12 +24,10 @@ namespace Haretna.Models
         [Display(Name = "Phone Number")]
         public string PhoneNumber { get; set; } = string.Empty;
 
-        // Many volunteers live in one neighborhood
         [Display(Name = "Neighborhood")]
         public int? NeighborhoodId { get; set; }
         public Neighborhood? Neighborhood { get; set; }
 
-        // Many-to-many with VolunteerActivity through VolunteerParticipation
         public ICollection<VolunteerParticipation> VolunteerParticipations { get; set; } = new List<VolunteerParticipation>();
     }
 }

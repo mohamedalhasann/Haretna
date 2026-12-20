@@ -43,7 +43,6 @@
     </dl>
 </div>
 <div>
-    @* Edit link only for Admin or Coordinator *@
     @if (User.IsInRole("Admin") || User.IsInRole("Coordinator"))
     {
         <a asp-action="Edit" asp-route-id="@Model?.VolunteerActivityId">Edit</a> <span>|</span>

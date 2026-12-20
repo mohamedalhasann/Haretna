@@ -7,7 +7,7 @@ using Haretna.Models;
 
 namespace Haretna.Controllers
 {
-    [Authorize]   // every page needs a signed-in user
+    [Authorize]
     public class VolunteerParticipationsController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -17,7 +17,6 @@ namespace Haretna.Controllers
             _context = context;
         }
 
-        // GET: VolunteerParticipations
         public async Task<IActionResult> Index()
         {
             var items = _context.VolunteerParticipations
@@ -26,7 +25,6 @@ namespace Haretna.Controllers
             return View(await items.ToListAsync());
         }
 
-        // GET: VolunteerParticipations/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -46,7 +44,6 @@ namespace Haretna.Controllers
             return View(volunteerParticipation);
         }
 
-        // GET: VolunteerParticipations/Create
         [Authorize(Roles = "Admin,Coordinator")]
         public IActionResult Create()
         {
@@ -55,13 +52,11 @@ namespace Haretna.Controllers
             return View();
         }
 
-        // POST: VolunteerParticipations/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Create([Bind("VolunteerParticipationId,VolunteerId,VolunteerActivityId,HoursContributed,StartDate,EndDate")] VolunteerParticipation volunteerParticipation)
         {
-            // The participation period must end on or after its start
             if (volunteerParticipation.EndDate < volunteerParticipation.StartDate)
             {
                 ModelState.AddModelError("EndDate", "End Date must be on or after Start Date.");
@@ -77,7 +72,6 @@ namespace Haretna.Controllers
             return View(volunteerParticipation);
         }
 
-        // GET: VolunteerParticipations/Edit/5
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -96,7 +90,6 @@ namespace Haretna.Controllers
             return View(volunteerParticipation);
         }
 
-        // POST: VolunteerParticipations/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]
@@ -107,7 +100,6 @@ namespace Haretna.Controllers
                 return NotFound();
             }
 
-            // The participation period must end on or after its start
             if (volunteerParticipation.EndDate < volunteerParticipation.StartDate)
             {
                 ModelState.AddModelError("EndDate", "End Date must be on or after Start Date.");
@@ -137,7 +129,6 @@ namespace Haretna.Controllers
             return View(volunteerParticipation);
         }
 
-        // GET: VolunteerParticipations/Delete/5
         [Authorize(Roles = "Admin,Coordinator")]
         public async Task<IActionResult> Delete(int? id)
         {
@@ -158,7 +149,6 @@ namespace Haretna.Controllers
             return View(volunteerParticipation);
         }
 
-        // POST: VolunteerParticipations/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Coordinator")]

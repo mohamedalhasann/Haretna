@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Haretna.Models
 {
-    [Index(nameof(Name), IsUnique = true)]   // no two categories with the same name
+    [Index(nameof(Name), IsUnique = true)]
     public class Category
     {
         public int CategoryId { get; set; }

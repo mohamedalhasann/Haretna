@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Haretna.Controllers
 {
-    [Authorize(Roles = "Admin")]   // only the Admin can use this page
+    [Authorize(Roles = "Admin")]
     public class UserRolesController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
@@ -15,7 +15,6 @@ namespace Haretna.Controllers
             _userManager = userManager;
         }
 
-        // GET: list every Resident, and note who is also a Coordinator
         public async Task<IActionResult> Index()
         {
             var residents = await _userManager.GetUsersInRoleAsync("Resident");
@@ -24,7 +23,6 @@ namespace Haretna.Controllers
             return View(residents);
         }
 
-        // POST: add Coordinator (Resident stays)
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Grant(string id)
@@ -33,12 +31,11 @@ namespace Haretna.Controllers
             if (user != null)
             {
                 await _userManager.AddToRoleAsync(user, "Coordinator");
-                await _userManager.UpdateSecurityStampAsync(user);   // sign them out so new roles load
+                await _userManager.UpdateSecurityStampAsync(user);
             }
             return RedirectToAction(nameof(Index));
         }
 
-        // POST: remove Coordinator (Resident stays)
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Revoke(string id)

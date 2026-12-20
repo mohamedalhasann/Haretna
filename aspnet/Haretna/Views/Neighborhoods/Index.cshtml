@@ -2,13 +2,11 @@
 
 @{
     ViewData["Title"] = "Neighborhoods";
-    // true only for Admin or Coordinator
     var canWrite = User.IsInRole("Admin") || User.IsInRole("Coordinator");
 }
 
 <h1>@ViewData["Title"]</h1>
 
-@* Create link only for Admin or Coordinator *@
 @if (canWrite)
 {
     <p><a asp-action="Create">Create New</a></p>
@@ -36,7 +34,6 @@
             </td>
             <td>
                 <a asp-action="Details" asp-route-id="@item.NeighborhoodId">Details</a>
-                @* Edit and Delete only for Admin or Coordinator *@
                 @if (canWrite)
                 {
                     <span> | </span>

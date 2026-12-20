@@ -26,12 +26,10 @@ namespace Haretna.Models
         [Display(Name = "Max Volunteers")]
         public int MaxVolunteers { get; set; }
 
-        // One-to-one: each activity resolves exactly one issue report
         [Display(Name = "Issue Report")]
         public int IssueReportId { get; set; }
         public IssueReport? IssueReport { get; set; }
 
-        // Many-to-many with Volunteer through VolunteerParticipation
         public ICollection<VolunteerParticipation> VolunteerParticipations { get; set; } = new List<VolunteerParticipation>();
     }
 }
