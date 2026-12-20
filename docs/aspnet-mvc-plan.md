@@ -5,8 +5,8 @@ Start with the MVC project in `Haretna.zip`. Use the [React demo](../frontend/sr
 ## Home first
 
 1. Add the ASP.NET source to the repo and make sure it builds. Leave out `bin`, `obj`, and local credentials.
-2. Keep `HomeController.Index` public. Replace the welcome page in `Views/Home/Index.cshtml` with the Haretna home page. Use sample counts and map pins for now.
-3. Keep English and Arabic, and check the layout on a phone. The issue board button and map pins go to Reports. A pin should open Reports filtered to that neighborhood after login.
+2. Keep `HomeController.Index` public. Use `Views/Home/Index.cshtml` to explain what Haretna is and what users can do.
+3. Keep English and Arabic, and check the layout on a phone.
 
 ## Controllers
 
@@ -20,4 +20,4 @@ The existing Identity pages handle login and registration. New users start as `R
 
 ## After Home
 
-Do Issues, then Events, then Impact. Work out who can join events before adding the join button. Once the Impact numbers come from the database, use those for the Home counts too.
+Do Issues, then Events, then Impact. Work out who can join events before adding the join button.
