@@ -31,6 +31,11 @@ body {
     background-color: #fffefa;
 }
 
+.account-panel {
+    max-width: 32rem;
+    margin-inline: auto;
+}
+
 .home-intro, .table thead th {
     background-color: #e6eee3;
     color: #264637;

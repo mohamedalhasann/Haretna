@@ -32,8 +32,6 @@ public class LoginModel : PageModel
     [BindProperty]
     public InputModel Input { get; set; } = default!;
 
-    public IList<AuthenticationScheme>? ExternalLogins { get; set; }
-
     public string? ReturnUrl { get; set; }
 
     [TempData]
@@ -64,16 +62,13 @@ public class LoginModel : PageModel
 
         await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
 
-        ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
-
         ReturnUrl = returnUrl;
     }
 
     public async Task<IActionResult> OnPostAsync(string? returnUrl = null)
     {
         returnUrl ??= Url.Content("~/");
-
-        ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+        ReturnUrl = returnUrl;
 
         if (ModelState.IsValid)
         {
