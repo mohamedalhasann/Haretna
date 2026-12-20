@@ -1,14 +1,118 @@
+@model Haretna.Models.HomeViewModel
+@{
+    var name = Model.Translate("Haretna", "حارتنا");
+    var otherLanguage = Model.Translate("ar", "en");
+    var stats = new[]
+    {
+        (Model.Translate("Open reports", "بلاغات مفتوحة"), Model.Neighborhoods.Sum(item => item.Open)),
+        (Model.Translate("In progress", "قيد العمل"), Model.Neighborhoods.Sum(item => item.InProgress)),
+        (Model.Translate("Resolved", "تم حلها"), Model.Neighborhoods.Sum(item => item.Resolved)),
+        (Model.Translate("Volunteer activities", "أنشطة تطوعية"), Model.Neighborhoods.Sum(item => item.Events))
+    };
+}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@Model.Language" dir="@Model.Direction">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Haretna</title>
+    <title>@name</title>
+    <link rel="stylesheet" href="@Url.Content("~/css/home.css")" />
 </head>
 <body>
-    <main>
-        <h1>Haretna</h1>
-        <p>Report neighborhood problems and organize volunteer activities to fix them.</p>
+    <header class="topbar wrap">
+        <a class="brand" href="@Url.Action("Index", "Home", new { lang = Model.Language })">
+            <span class="brand-mark" aria-hidden="true">ح</span> @name
+        </a>
+        <nav aria-label="@Model.Translate("Home navigation", "التنقل في الصفحة الرئيسية")">
+            <a href="#how-it-works">@Model.Translate("How it works", "كيف تعمل حارتنا")</a>
+            <a class="language" lang="@otherLanguage" hreflang="@otherLanguage"
+               href="@Url.Action("Index", "Home", new { lang = otherLanguage })">@Model.Translate("العربية", "English")</a>
+        </nav>
+    </header>
+
+    <main class="wrap">
+        <section class="hero" aria-labelledby="home-title">
+            <div class="hero-copy">
+                <h1 id="home-title">@Model.Translate("See what your street needs. Show up for it.", "اعرف ما يحتاجه حيّك، وكن أول من يلبّي.")</h1>
+                <p>@Model.Translate("Find out what’s been reported nearby and see how volunteers are working together to fix it.", "اطّلع على البلاغات القريبة منك وتابع كيف يتعاون المتطوعون لمعالجتها.")</p>
+                <a class="button" href="#neighborhood-map">@Model.Translate("Explore the neighborhood map", "استكشف خريطة الأحياء")</a>
+            </div>
+
+            <section id="neighborhood-map" class="map-card" aria-labelledby="map-title">
+                <h2 id="map-title">@Model.Translate("Neighborhood map", "خريطة الأحياء")</h2>
+                <p class="map-note">@Model.Translate("Explore sample reports from four Amman neighborhoods.", "استكشف بلاغات تجريبية من أربعة أحياء في عمّان.")</p>
+                <svg class="hill-map" viewBox="0 0 800 300" role="group" aria-labelledby="map-title">
+                    <circle cx="662" cy="66" r="31" fill="#e9bf71" opacity="0.75" />
+                    <path d="M0,240 C110,190 220,225 320,175 C420,128 520,185 620,155 C700,132 760,168 800,150 L800,300 L0,300 Z" fill="#455676" />
+                    <path d="M0,260 C130,205 250,250 360,200 C460,155 560,210 660,180 C730,158 770,190 800,175 L800,300 L0,300 Z" fill="#536684" />
+                    <path d="M0,280 C150,225 260,270 380,225 C480,185 580,235 690,205 C740,188 770,210 800,198 L800,300 L0,300 Z" fill="#637994" />
+                    @foreach (var neighborhood in Model.Neighborhoods)
+                    {
+                        var label = Model.Translate(neighborhood.Name, neighborhood.ArabicName);
+                        <a href="#@neighborhood.Slug" class="pin @neighborhood.Tone" aria-label="@label">
+                            <circle cx="@neighborhood.X" cy="@neighborhood.Y" r="45" fill="transparent" />
+                            <circle class="pin-dot" cx="@neighborhood.X" cy="@neighborhood.Y" r="17" />
+                            <text x="@neighborhood.X" y="@(neighborhood.Y + 51)" text-anchor="middle" dir="@Model.Direction">@label</text>
+                        </a>
+                    }
+                </svg>
+                <ul class="map-links" aria-label="@Model.Translate("Neighborhoods", "الأحياء")">
+                    @foreach (var neighborhood in Model.Neighborhoods)
+                    {
+                        <li><a href="#@neighborhood.Slug">@Model.Translate(neighborhood.Name, neighborhood.ArabicName)</a></li>
+                    }
+                </ul>
+                <ul class="map-key">
+                    <li class="open">@Model.Translate("Open", "مفتوحة")</li>
+                    <li class="progress">@Model.Translate("In progress", "قيد العمل")</li>
+                    <li class="resolved">@Model.Translate("Resolved", "تم حلها")</li>
+                </ul>
+            </section>
+        </section>
+
+        <section class="overview" aria-labelledby="overview-title">
+            <h2 id="overview-title">@Model.Translate("Reports and activities", "البلاغات والأنشطة")</h2>
+            <p>@Model.Translate("Sample counts from the neighborhoods shown on the map.", "أعداد تجريبية من الأحياء الظاهرة على الخريطة.")</p>
+            <dl class="stats">
+                @foreach (var (label, value) in stats)
+                {
+                    <div><dt>@label</dt><dd>@value</dd></div>
+                }
+            </dl>
+            <ul class="neighborhoods">
+                @foreach (var neighborhood in Model.Neighborhoods)
+                {
+                    <li id="@neighborhood.Slug" tabindex="-1" class="@neighborhood.Tone">
+                        <strong>@Model.Translate(neighborhood.Name, neighborhood.ArabicName)</strong>
+                        <span>@(neighborhood.Tone switch
+                            {
+                                "open" => Model.Translate("Open report", "بلاغ مفتوح"),
+                                "progress" => Model.Translate("Report in progress", "بلاغ قيد العمل"),
+                                _ => Model.Translate("Resolved report", "بلاغ تم حله")
+                            })</span>
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section id="how-it-works" class="how" aria-labelledby="how-title">
+            <h2 id="how-title">@Model.Translate("How it works", "كيف تعمل حارتنا")</h2>
+            <div class="features">
+                <article>
+                    <h3>@Model.Translate("Find a local issue", "تعرّف على مشاكل حيّك")</h3>
+                    <p>@Model.Translate("Browse reports by neighborhood, category, or status.", "تصفّح البلاغات حسب الحي أو الفئة أو الحالة.")</p>
+                </article>
+                <article>
+                    <h3>@Model.Translate("Organize an activity", "نظّم نشاطاً تطوعياً")</h3>
+                    <p>@Model.Translate("Volunteer coordinators can link an activity to a report and track who takes part.", "يمكن لمنسقي التطوع ربط نشاط ببلاغ وتسجيل المشاركين فيه.")</p>
+                </article>
+                <article>
+                    <h3>@Model.Translate("Follow the progress", "تابع التقدّم")</h3>
+                    <p>@Model.Translate("See which reports are open, in progress, or resolved.", "اطّلع على البلاغات المفتوحة وقيد العمل والتي تم حلها.")</p>
+                </article>
+            </div>
+        </section>
     </main>
+    <footer class="wrap">@name</footer>
 </body>
 </html>
