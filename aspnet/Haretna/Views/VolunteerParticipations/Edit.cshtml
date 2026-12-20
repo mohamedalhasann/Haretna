@@ -1,0 +1,54 @@
+@model Haretna.Models.VolunteerParticipation
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Volunteer Participation</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="VolunteerParticipationId" />
+            <div class="form-group mb-2">
+                <label asp-for="VolunteerId" class="control-label"></label>
+                <select asp-for="VolunteerId" class="form-control" asp-items="ViewBag.VolunteerId"></select>
+                <span asp-validation-for="VolunteerId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="VolunteerActivityId" class="control-label"></label>
+                <select asp-for="VolunteerActivityId" class="form-control" asp-items="ViewBag.VolunteerActivityId"></select>
+                <span asp-validation-for="VolunteerActivityId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="HoursContributed" class="control-label"></label>
+                <input asp-for="HoursContributed" class="form-control" />
+                <span asp-validation-for="HoursContributed" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="StartDate" class="control-label"></label>
+                <input asp-for="StartDate" class="form-control" />
+                <span asp-validation-for="StartDate" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="EndDate" class="control-label"></label>
+                <input asp-for="EndDate" class="form-control" />
+                <span asp-validation-for="EndDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

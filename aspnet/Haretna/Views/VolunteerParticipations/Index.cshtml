@@ -1,0 +1,69 @@
+@model IEnumerable<Haretna.Models.VolunteerParticipation>
+
+@{
+    ViewData["Title"] = "VolunteerParticipations";
+    // true only for Admin or Coordinator
+    var canWrite = User.IsInRole("Admin") || User.IsInRole("Coordinator");
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@* Create link only for Admin or Coordinator *@
+@if (canWrite)
+{
+    <p><a asp-action="Create">Create New</a></p>
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.VolunteerId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.VolunteerActivityId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HoursContributed)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StartDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EndDate)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Volunteer!.FullName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VolunteerActivity!.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HoursContributed)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StartDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EndDate)
+            </td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.VolunteerParticipationId">Details</a>
+                @* Edit and Delete only for Admin or Coordinator *@
+                @if (canWrite)
+                {
+                    <span> | </span>
+                    <a asp-action="Edit" asp-route-id="@item.VolunteerParticipationId">Edit</a>
+                    <span> | </span>
+                    <a asp-action="Delete" asp-route-id="@item.VolunteerParticipationId">Delete</a>
+                }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
