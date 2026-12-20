@@ -33,62 +33,64 @@
     </div>
 </form>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Title)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Location)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Status)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ReportedDate)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.NeighborhoodId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.CategoryId)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Title)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Location)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Status)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ReportedDate)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Neighborhood!.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Category!.Name)
-            </td>
-            <td>
-                <a asp-action="Details" asp-route-id="@item.IssueReportId">Details</a>
-                @if (canWrite)
-                {
-                    <span> | </span>
-                    <a asp-action="Edit" asp-route-id="@item.IssueReportId">Edit</a>
-                    <span> | </span>
-                    <a asp-action="Delete" asp-route-id="@item.IssueReportId">Delete</a>
-                }
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Title)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Location)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Status)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ReportedDate)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.NeighborhoodId)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CategoryId)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+    @foreach (var item in Model) {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Location)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Status)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ReportedDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Neighborhood!.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Category!.Name)
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.IssueReportId">Details</a>
+                    @if (canWrite)
+                    {
+                        <span> | </span>
+                        <a asp-action="Edit" asp-route-id="@item.IssueReportId">Edit</a>
+                        <span> | </span>
+                        <a asp-action="Delete" asp-route-id="@item.IssueReportId">Delete</a>
+                    }
+                </td>
+            </tr>
+    }
+        </tbody>
+    </table>
+</div>

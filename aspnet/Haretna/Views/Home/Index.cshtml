@@ -1,28 +1,41 @@
 @model HomeViewModel
 @{
     var title = Model.Translate("Haretna", "حارتنا");
-    ViewData["Title"] = title;
+    ViewData["Title"] = Model.Translate("Home", "الرئيسية");
     ViewData["Language"] = Model.Language;
     ViewData["Direction"] = Model.Direction;
     var nextLanguage = Model.Translate("ar", "en");
 }
 
-@section Styles {
-    <link rel="stylesheet" href="~/css/home.css" />
-}
-
-<section class="home-intro">
-    <a asp-controller="Home" asp-action="Index" asp-route-lang="@nextLanguage" lang="@nextLanguage">
+<section class="home-intro rounded-3 p-4 p-md-5 mb-4">
+    <a class="btn btn-outline-secondary btn-sm mb-3" asp-controller="Home" asp-action="Index"
+       asp-route-lang="@nextLanguage" lang="@nextLanguage">
         @Model.Translate("العربية", "English")
     </a>
+    <h1 class="display-4 fw-bold">@title</h1>
+    <p class="lead mb-0">@Model.Translate("Haretna helps residents and volunteer coordinators work together on neighborhood problems.", "تساعد حارتنا السكان ومنسقي التطوع على التعاون لمعالجة مشاكل الأحياء.")</p>
+</section>
 
-    <h1>@title</h1>
-    <p>@Model.Translate("Haretna helps residents and volunteer coordinators work together on neighborhood problems.", "تساعد حارتنا السكان ومنسقي التطوع على التعاون لمعالجة مشاكل الأحياء.")</p>
-
-    <h2>@Model.Translate("What you can do", "ماذا يمكنك أن تفعل")</h2>
-    <ul>
-        <li>@Model.Translate("Browse issue reports by category, neighborhood, or status.", "تصفّح البلاغات حسب الفئة أو الحي أو الحالة.")</li>
-        <li>@Model.Translate("Follow reports as they move from open to resolved.", "تابع حالة البلاغات من فتحها حتى حلّها.")</li>
-        <li>@Model.Translate("Coordinators can organize volunteer activities and record participation.", "يمكن للمنسقين تنظيم الأنشطة التطوعية وتسجيل المشاركات.")</li>
-    </ul>
+<section>
+    <h2 class="h4 mb-3">@Model.Translate("What you can do", "ماذا يمكنك أن تفعل")</h2>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="feature-card h-100 rounded-3 p-3">
+                <h3 class="h5">@Model.Translate("Browse reports", "تصفّح البلاغات")</h3>
+                <p class="mb-0">@Model.Translate("Filter issue reports by category, neighborhood, or status.", "صفِّ البلاغات حسب الفئة أو الحي أو الحالة.")</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card h-100 rounded-3 p-3">
+                <h3 class="h5">@Model.Translate("Follow progress", "تابع التقدّم")</h3>
+                <p class="mb-0">@Model.Translate("See which reports are open, in progress, or resolved.", "اطّلع على البلاغات المفتوحة وقيد العمل والتي تم حلّها.")</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card h-100 rounded-3 p-3">
+                <h3 class="h5">@Model.Translate("Organize activities", "نظّم الأنشطة")</h3>
+                <p class="mb-0">@Model.Translate("Coordinators can organize volunteer activities and record participation.", "يمكن للمنسقين تنظيم الأنشطة التطوعية وتسجيل المشاركات.")</p>
+            </div>
+        </div>
+    </div>
 </section>

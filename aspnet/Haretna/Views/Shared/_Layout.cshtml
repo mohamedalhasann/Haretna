@@ -6,36 +6,36 @@
     <title>@ViewData["Title"] - Haretna</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Haretna.styles.css" asp-append-version="true" />
-    @await RenderSectionAsync("Styles", required: false)
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Haretna</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+        <nav class="navbar navbar-expand-xl navbar-dark site-nav" aria-label="Main navigation">
+            <div class="container py-1">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark" aria-hidden="true">ح</span> Haretna
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavigation" aria-controls="siteNavigation"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="navbar-collapse collapse justify-content-between" id="siteNavigation">
+                    <ul class="navbar-nav flex-wrap">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="IssueReports" asp-action="Index">Reports</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="VolunteerActivities" asp-action="Index">Activities</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Volunteers" asp-action="Index">Volunteers</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="VolunteerParticipations" asp-action="Index">Participations</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Neighborhoods" asp-action="Index">Neighborhoods</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">Categories</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="IssueReports" asp-action="Index">Reports</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="VolunteerActivities" asp-action="Index">Activities</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Volunteers" asp-action="Index">Volunteers</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="VolunteerParticipations" asp-action="Index">Participations</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Neighborhoods" asp-action="Index">Neighborhoods</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Categories" asp-action="Index">Categories</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
                         }
                         @if (User.IsInRole("Admin"))
                         {
-                            <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="UserRoles" asp-action="Index">Manage Roles</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="UserRoles" asp-action="Index">Manage Roles</a></li>
                         }
                     </ul>
                     <partial name="_LoginPartial" />
@@ -43,13 +43,13 @@
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+    <div class="container flex-grow-1 py-4 py-md-5">
+        <main class="page-content p-3 p-md-4">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="border-top py-3 text-muted">
         <div class="container">
             &copy; 2026 - Haretna
             @if (User.Identity?.IsAuthenticated == true)
