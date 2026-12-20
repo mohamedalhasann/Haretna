@@ -1,0 +1,52 @@
+@model Haretna.Models.VolunteerActivity
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Volunteer Activity</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Title)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Title)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ActivityDate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ActivityDate)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MaxVolunteers)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MaxVolunteers)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.IssueReportId)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.IssueReport!.Title)
+        </dd>
+    </dl>
+</div>
+<div>
+    @* Edit link only for Admin or Coordinator *@
+    @if (User.IsInRole("Admin") || User.IsInRole("Coordinator"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model?.VolunteerActivityId">Edit</a> <span>|</span>
+    }
+    <a asp-action="Index">Back to List</a>
+</div>

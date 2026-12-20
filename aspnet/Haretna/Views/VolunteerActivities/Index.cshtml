@@ -1,0 +1,63 @@
+@model IEnumerable<Haretna.Models.VolunteerActivity>
+
+@{
+    ViewData["Title"] = "VolunteerActivities";
+    // true only for Admin or Coordinator
+    var canWrite = User.IsInRole("Admin") || User.IsInRole("Coordinator");
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@* Create link only for Admin or Coordinator *@
+@if (canWrite)
+{
+    <p><a asp-action="Create">Create New</a></p>
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ActivityDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaxVolunteers)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IssueReportId)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ActivityDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaxVolunteers)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IssueReport!.Title)
+            </td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.VolunteerActivityId">Details</a>
+                @* Edit and Delete only for Admin or Coordinator *@
+                @if (canWrite)
+                {
+                    <span> | </span>
+                    <a asp-action="Edit" asp-route-id="@item.VolunteerActivityId">Edit</a>
+                    <span> | </span>
+                    <a asp-action="Delete" asp-route-id="@item.VolunteerActivityId">Delete</a>
+                }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
