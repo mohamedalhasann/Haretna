@@ -2,13 +2,15 @@ using Haretna.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Haretna.Controllers;
-
-public class HomeController : Controller
+namespace Haretna.Controllers
 {
-    [AllowAnonymous]
-    public IActionResult Index(string? lang)
+    public class HomeController : Controller
     {
-        return View(new HomeViewModel(lang == "ar"));
+        [AllowAnonymous]
+        public IActionResult Index(string? lang)
+        {
+            var model = new HomeViewModel { IsArabic = lang == "ar" };
+            return View(model);
+        }
     }
 }

@@ -1,22 +1,72 @@
-namespace Haretna.Models;
-
-public sealed class HomeViewModel(bool isArabic)
+namespace Haretna.Models
 {
-    public string Language => isArabic ? "ar" : "en";
-    public string Direction => isArabic ? "rtl" : "ltr";
-    public string Translate(string english, string arabic) => isArabic ? arabic : english;
+    public class HomeViewModel
+    {
+        public bool IsArabic { get; set; }
 
-    public IReadOnlyList<NeighborhoodPreview> Neighborhoods { get; } =
-    [
-        new("lweibdeh", "Al-Lweibdeh", "اللويبدة", 140, 176, Open: 1, InProgress: 0, Resolved: 0, Events: 0),
-        new("jabal-amman", "Jabal Amman", "جبل عمّان", 300, 132, Open: 0, InProgress: 1, Resolved: 0, Events: 1),
-        new("abdoun", "Abdoun", "عبدون", 470, 168, Open: 0, InProgress: 0, Resolved: 1, Events: 1),
-        new("khalda", "Khalda", "خلدا", 630, 138, Open: 1, InProgress: 0, Resolved: 0, Events: 1)
-    ];
-}
+        public string Language
+        {
+            get { return IsArabic ? "ar" : "en"; }
+        }
 
-public sealed record NeighborhoodPreview(
-    string Slug, string Name, string ArabicName, int X, int Y, int Open, int InProgress, int Resolved, int Events)
-{
-    public string Tone => Open > 0 ? "open" : InProgress > 0 ? "progress" : "resolved";
+        public string Direction
+        {
+            get { return IsArabic ? "rtl" : "ltr"; }
+        }
+
+        public List<NeighborhoodPreview> Neighborhoods { get; set; } = new List<NeighborhoodPreview>
+        {
+            new NeighborhoodPreview
+            {
+                Slug = "lweibdeh", Name = "Al-Lweibdeh", ArabicName = "اللويبدة",
+                X = 140, Y = 176, Open = 1
+            },
+            new NeighborhoodPreview
+            {
+                Slug = "jabal-amman", Name = "Jabal Amman", ArabicName = "جبل عمّان",
+                X = 300, Y = 132, InProgress = 1, Events = 1
+            },
+            new NeighborhoodPreview
+            {
+                Slug = "abdoun", Name = "Abdoun", ArabicName = "عبدون",
+                X = 470, Y = 168, Resolved = 1, Events = 1
+            },
+            new NeighborhoodPreview
+            {
+                Slug = "khalda", Name = "Khalda", ArabicName = "خلدا",
+                X = 630, Y = 138, Open = 1, Events = 1
+            }
+        };
+
+        public string Translate(string english, string arabic)
+        {
+            return IsArabic ? arabic : english;
+        }
+    }
+
+    public class NeighborhoodPreview
+    {
+        public string Slug { get; set; } = "";
+        public string Name { get; set; } = "";
+        public string ArabicName { get; set; } = "";
+        public int X { get; set; }
+        public int Y { get; set; }
+        public int Open { get; set; }
+        public int InProgress { get; set; }
+        public int Resolved { get; set; }
+        public int Events { get; set; }
+
+        public string Tone
+        {
+            get
+            {
+                if (Open > 0)
+                {
+                    return "open";
+                }
+
+                return InProgress > 0 ? "progress" : "resolved";
+            }
+        }
+    }
 }
