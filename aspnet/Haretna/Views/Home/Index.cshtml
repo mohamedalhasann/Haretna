@@ -1,31 +1,28 @@
 @model HomeViewModel
 @{
     var title = Model.Translate("Haretna", "حارتنا");
+    ViewData["Title"] = title;
+    ViewData["Language"] = Model.Language;
+    ViewData["Direction"] = Model.Direction;
     var nextLanguage = Model.Translate("ar", "en");
 }
-<!DOCTYPE html>
-<html lang="@Model.Language" dir="@Model.Direction">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@title</title>
+
+@section Styles {
     <link rel="stylesheet" href="~/css/home.css" />
-</head>
-<body>
-    <main>
-        <a asp-controller="Home" asp-action="Index" asp-route-lang="@nextLanguage" lang="@nextLanguage">
-            @Model.Translate("العربية", "English")
-        </a>
+}
 
-        <h1>@title</h1>
-        <p>@Model.Translate("Haretna helps residents and volunteer coordinators work together on neighborhood problems.", "تساعد حارتنا السكان ومنسقي التطوع على التعاون لمعالجة مشاكل الأحياء.")</p>
+<section class="home-intro">
+    <a asp-controller="Home" asp-action="Index" asp-route-lang="@nextLanguage" lang="@nextLanguage">
+        @Model.Translate("العربية", "English")
+    </a>
 
-        <h2>@Model.Translate("What you can do", "ماذا يمكنك أن تفعل")</h2>
-        <ul>
-            <li>@Model.Translate("Browse issue reports by category, neighborhood, or status.", "تصفّح البلاغات حسب الفئة أو الحي أو الحالة.")</li>
-            <li>@Model.Translate("Follow reports as they move from open to resolved.", "تابع حالة البلاغات من فتحها حتى حلّها.")</li>
-            <li>@Model.Translate("Coordinators can organize volunteer activities and record participation.", "يمكن للمنسقين تنظيم الأنشطة التطوعية وتسجيل المشاركات.")</li>
-        </ul>
-    </main>
-</body>
-</html>
+    <h1>@title</h1>
+    <p>@Model.Translate("Haretna helps residents and volunteer coordinators work together on neighborhood problems.", "تساعد حارتنا السكان ومنسقي التطوع على التعاون لمعالجة مشاكل الأحياء.")</p>
+
+    <h2>@Model.Translate("What you can do", "ماذا يمكنك أن تفعل")</h2>
+    <ul>
+        <li>@Model.Translate("Browse issue reports by category, neighborhood, or status.", "تصفّح البلاغات حسب الفئة أو الحي أو الحالة.")</li>
+        <li>@Model.Translate("Follow reports as they move from open to resolved.", "تابع حالة البلاغات من فتحها حتى حلّها.")</li>
+        <li>@Model.Translate("Coordinators can organize volunteer activities and record participation.", "يمكن للمنسقين تنظيم الأنشطة التطوعية وتسجيل المشاركات.")</li>
+    </ul>
+</section>
