@@ -1,18 +1,22 @@
 @using Haretna.Data
 @using Microsoft.AspNetCore.Identity
 @inject SignInManager<ApplicationUser> SignInManager
-@inject UserManager<ApplicationUser> UserManager
 
 <ul class="navbar-nav">
 @if (SignInManager.IsSignedIn(User))
 {
-    <li class="nav-item">
-        <a  class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @User.Identity?.Name!</a>
-    </li>
-    <li class="nav-item">
-        <form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-            <button  type="submit" class="nav-link btn btn-link">Logout</button>
-        </form>
+    <li class="nav-item dropdown">
+        <button class="nav-link dropdown-toggle btn btn-link text-start" id="accountMenu" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false">Account</button>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountMenu">
+            <li><span class="dropdown-header text-wrap text-break">@User.Identity?.Name</span></li>
+            <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">Profile</a></li>
+            <li>
+                <form asp-area="Identity" asp-page="/Account/Logout" method="post" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                    <button type="submit" class="dropdown-item">Log out</button>
+                </form>
+            </li>
+        </ul>
     </li>
 }
 else

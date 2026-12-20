@@ -28,13 +28,15 @@ public class RegisterModel : PageModel
     private readonly IUserEmailStore<ApplicationUser> _emailStore;
     private readonly ILogger<RegisterModel> _logger;
     private readonly IEmailSender _emailSender;
+    private readonly IConfiguration _configuration;
 
     public RegisterModel(
         UserManager<ApplicationUser> userManager,
         IUserStore<ApplicationUser> userStore,
         SignInManager<ApplicationUser> signInManager,
         ILogger<RegisterModel> logger,
-        IEmailSender emailSender)
+        IEmailSender emailSender,
+        IConfiguration configuration)
     {
         _userManager = userManager;
         _userStore = userStore;
@@ -42,6 +44,7 @@ public class RegisterModel : PageModel
         _signInManager = signInManager;
         _logger = logger;
         _emailSender = emailSender;
+        _configuration = configuration;
     }
 
     [BindProperty]
@@ -78,6 +81,13 @@ public class RegisterModel : PageModel
     {
         returnUrl ??= Url.Content("~/");
         ReturnUrl = returnUrl;
+
+        if (string.IsNullOrWhiteSpace(_configuration.GetConnectionString("DefaultConnection")))
+        {
+            ModelState.AddModelError(string.Empty, "Registration is unavailable until the database is configured.");
+            return Page();
+        }
+
         if (ModelState.IsValid)
         {
             var user = CreateUser();
